@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musammil NS | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: #22c55e;
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: black;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: black;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 3rem;
+                transition: right 0.3s ease;
+                z-index: 1000;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links li {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.3s ease;
+            }
+            .nav-links.active li {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .nav-links.active li:nth-child(1) {
+                transition-delay: 0.1s;
+            }
+            .nav-links.active li:nth-child(2) {
+                transition-delay: 0.2s;
+            }
+            .nav-links.active li:nth-child(3) {
+                transition-delay: 0.3s;
+            }
+            .nav-links.active li:nth-child(4) {
+                transition-delay: 0.4s;
+            }
+            .nav-links.active li:nth-child(5) {
+                transition-delay: 0.5s;
+            }
+            .nav-links a {
+                font-size: 1.5rem;
+                padding: 1rem;
+            }
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            background: #1e293b;
+        }
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fbbf24, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #22c55e, #fbbf24);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+        section {
+            padding: 80px 0;
+            background: transparent;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(45deg, #22c55e, #fbbf24);
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .about-image {
+            text-align: center;
+            position: relative;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        .profile-placeholder {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        .about-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .skill-card {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .skill-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .projects-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            padding: 2rem 0;
+        }
+        .project-card {
+            background: #1e1e1e;
+            color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        .project-image {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .project-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #333;
+            color: #fff;
+            font-size: 1.2rem;
+            align-items: center;
+            justify-content: center;
+            display: none;
+        }
+        .project-info {
+            padding: 1.2rem;
+        }
+        .project-info h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .project-link {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .project-link:hover {
+            color: #fff;
+        }
+        .project-card.coming-soon::after {
+            content: "🚧 Coming Soon";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            pointer-events: none;
+            border-radius: 15px;
+        }
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            width: 30px;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #22c55e;
+        }
+        .submit-btn {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        footer {
+            margin-top: 60px;
+            gap: 30px;
+            background: #000;
+            color: #fff;
+            padding: 3rem 1.5rem;
+            font-family: Arial, sans-serif;
+        }
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .footer-logo {
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 2px solid #fff;
+        }
+        .footer-newsletter {
+            flex: 1 1 250px;
+        }
+        .subscribe-box {
+            display: flex;
+            max-width: 300px;
+            margin-top: 1rem;
+        }
+        .subscribe-box input {
+            padding: 0.5rem;
+            flex: 1;
+            border: none;
+            border-right: none;
+            border-radius: 4px 0 0 4px;
+        }
+        .subscribe-box button {
+            padding: 0.5rem 1rem;
+            background: green;
+            color: #000;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .footer-social img {
+            width: 24px;
+            height: 24px;
+            filter: grayscale(100%);
+        }
+        .footer-links {
+            display: flex;
+            flex: 2 1 500px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-links div {
+            min-width: 120px;
+        }
+        .footer-links h4 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        .footer-links a {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .footer-work {
+            flex: 1 1 200px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .footer-work img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .footer-work a {
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            border-top: 1px solid #444;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        .footer-bottom div {
+            display: flex;
+            gap: 1rem;
+        }
+        .footer-bottom a {
+            text-decoration: none;
+            color: #aaa;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .profile-img,
+            .profile-placeholder {
+                width: 220px;
+                height: 220px;
+            }
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Musammil NS</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger">☰</span>
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <div class="floating-shapes">
+                <div class="shape"></div>
+                <div class="shape"></div>
+                <div class="shape"></div>
+            </div>
+            <div class="hero-content">
+                <h1>Hi, I'm Musammil</h1>
+                <p>Software & UI/UX Developer</p>
+                <a href="#about" class="cta-button">Get In Touch</a>
+            </div>
+        </section>
+        <section id="about" class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="assets/me.jpg" alt="Profile Picture" class="profile-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="profile-placeholder" style="display: none;">M</div>
+                </div>
+                <div class="about-text">
+                    <p>Hi, I'm Musammil — a passionate software and UI/UX developer dedicated to building sleek, modern
+                        digital experiences. I focus on crafting user-friendly interfaces and efficient code for web
+                        applications that stand out.</p>
+                    <p>Beyond coding, I enjoy exploring UI/UX design, experimenting with creative web animations, and
+                        staying updated on tech trends. In my free time, I love listening to music, traveling, and
+                        capturing moments through photography.</p>
+                    <p>I'm also passionate about learning new tools and continuously improving my craft. Currently
+                        studying while working on exciting projects that challenge me to grow as a developer.</p>
+                </div>
+            </div>
+        </section>
+        <section id="skills" class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Programming Languages</h3>
+                    <p>JavaScript, Python, Java, C++, PHP</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>HTML5, CSS3, React, Node.js, Express</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Figma, Adobe XD, Responsive Design</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Tools & Technologies</h3>
+                    <p>Git, Tailwind CSS, APIs, Database Design</p>
+                </div>
+            </div>
+        </section>
+        <section id="projects" class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card coming-soon">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop"
+                            alt="Portfolio Website Screenshot"
+                            onerror="this.style.display='none'; this.parentNode.querySelector('.project-placeholder').style.display='flex';">
+                        <div class="project-placeholder" style="display: none;">🌐 Portfolio Website</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Portfolio Website</h3>
+                        <p>A dark-themed, animated, responsive portfolio with a 3D background and project showcases.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Coming Soon</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card coming-soon">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&h=200&fit=crop"
+                            alt="Ticket Booking System Screenshot"
+                            onerror="this.style.display='none'; this.parentNode.querySelector('.project-placeholder').style.display='flex';">
+                        <div class="project-placeholder" style="display: none;">🎫 Booking System</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Ticket Booking System</h3>
+                        <p>Responsive system for booking bus, flight & train tickets with live seat maps and OTP login.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Coming Soon</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card coming-soon">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop"
+                            alt="Educational Platform Screenshot"
+                            onerror="this.style.display='none'; this.parentNode.querySelector('.project-placeholder').style.display='flex';">
+                        <div class="project-placeholder" style="display: none;">📚 Education Platform</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Educational Platform</h3>
+                        <p>Course browsing platform with instructor profiles, course filters, and responsive layout.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Coming Soon</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card coming-soon">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=200&fit=crop"
+                            alt="UI/UX Design System Screenshot"
+                            onerror="this.style.display='none'; this.parentNode.querySelector('.project-placeholder').style.display='flex';">
+                        <div class="project-placeholder" style="display: none;">🎨 Design System</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>UI/UX Design System</h3>
+                        <p>Reusable component system built in Figma, focused on accessibility and visual hierarchy.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Coming Soon</a>
+                            <a href="#" class="project-link">Figma</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card coming-soon">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=400&h=200&fit=crop"
+                            alt="Weather App Screenshot"
+                            onerror="this.style.display='none'; this.parentNode.querySelector('.project-placeholder').style.display='flex';">
+                        <div class="project-placeholder" style="display: none;">🌤️ Weather App</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Weather App</h3>
+                        <p>Real-time weather forecast with location-based data, dynamic background, and API calls.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Coming Soon</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card coming-soon">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=200&fit=crop"
+                            alt="Blog Website Screenshot"
+                            onerror="this.style.display='none'; this.parentNode.querySelector('.project-placeholder').style.display='flex';">
+                        <div class="project-placeholder" style="display: none;">📝 Blog Website</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Blog Website</h3>
+                        <p>A clean, responsive blog with category filters, article pages, and a comment system.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Coming Soon</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>musammil.pvt@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>+91 9656916739</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Trivandrum, Kerala</span>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-newsletter">
+                <img src="assets/me.jpg" alt="Logo" class="footer-logo">
+                <p>Get the latest insights in your inbox</p>
+                <div class="subscribe-box">
+                    <input type="email" placeholder="Enter email">
+                    <button>Subscribe</button>
+                </div>
+                <div class="footer-social">
+                    <a href="https://facebook.com/Muzammiil.N" target="_blank">
+                        <img src="assets/social.png" alt="Facebook">
+                    </a>
+                    <a href="https://instagram.com/mzylh_" target="_blank">
+                        <img src="assets/instagram.png" alt="Instagram">
+                    </a>
+                    <a href="https://github.com/musammilns" target="_blank">
+                        <img src="assets/github.png" alt="GitHub">
+                    </a>
+                    <a href="https://linkedin.com/in/muzammiil-ns" target="_blank">
+                        <img src="assets/linkedin.png" alt="LinkedIn">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Musammil Rewards</h4>
+                    <a href="#">Join Now</a>
+                    <a href="#">Learn More</a>
+                    <a href="#">Manage Account</a>
+                </div>
+                <div>
+                    <h4>News & Info</h4>
+                    <a href="#">Press Releases</a>
+                    <a href="#">About Me</a>
+                    <a href="#">Product Support</a>
+                    <a href="#">Manuals</a>
+                    <a href="#">Newsletter</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <div>
+                    <h4>Other Links</h4>
+                    <a href="#">Projects</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Portfolio</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-work">
+                <img src="assets/me.jpg" alt="Person">
+                <a href="#">Learn More →</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const hamburger = document.querySelector('.hamburger');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '✕';
+                document.body.style.overflow = 'hidden';
+            } else {
+                hamburger.innerHTML = '☰';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '☰';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '☰';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(34, 197, 94, 0.95)';
+            } else {
+                header.style.background = 'rgba(34, 197, 94, 0.9)';
+            }
+        });
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.skill-card, .project-card').forEach(card => {
+            observer.observe(card);
+        });
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const message = formData.get('message');
+                if (!name || !email || !message) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                alert('Thank you for your message! I\'ll get back to you soon.');
+                this.reset();
+            });
+        }
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) {
+            const titleText = heroTitle.textContent;
+            heroTitle.textContent = '';
+            let i = 0;
+            function typeWriter() {
+                if (i < titleText.length) {
+                    heroTitle.textContent += titleText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            setTimeout(typeWriter, 1000);
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transform = 'translateY(-2px)';
+            });
+            link.addEventListener('mouseleave', () => {
+                link.style.transform = 'translateY(0)';
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPositionY = `${scrolled * 0.4}px`;
+            }
+        });
+    </script>
